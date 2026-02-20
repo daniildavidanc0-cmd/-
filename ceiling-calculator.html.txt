@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Калькулятор натяжных потолков</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    padding: 40px;
+}
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: auto;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+.result {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Калькулятор натяжного потолка</h2>
+
+<label>Длина комнаты (м)</label>
+<input type="number" id="length" value="3">
+
+<label>Ширина комнаты (м)</label>
+<input type="number" id="width" value="3">
+
+<label>Цена полотна за м² (твоя закупка, тг)</label>
+<input type="number" id="materialPrice" value="2000">
+
+<label>Цена багета за метр (закупка, тг)</label>
+<input type="number" id="baguettePrice" value="500">
+
+<label>Цена для клиента за м² (тг)</label>
+<input type="number" id="clientPriceM2" value="5000">
+
+<label>Платформ под люстру (шт)</label>
+<input type="number" id="platformCount" value="1">
+
+<label>Цена одной платформы для клиента (тг)</label>
+<input type="number" id="platformPrice" value="5000">
+
+<label>Обвод трубы (шт)</label>
+<input type="number" id="pipeCount" value="0">
+
+<label>Цена одного обвода (тг)</label>
+<input type="number" id="pipePrice" value="3000">
+
+<button onclick="calculate()">Рассчитать</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+function calculate() {
+    let length = parseFloat(document.getElementById("length").value);
+    let width = parseFloat(document.getElementById("width").value);
+    let materialPrice = parseFloat(document.getElementById("materialPrice").value);
+    let baguettePrice = parseFloat(document.getElementById("baguettePrice").value);
+    let clientPriceM2 = parseFloat(document.getElementById("clientPriceM2").value);
+    let platformCount = parseFloat(document.getElementById("platformCount").value);
+    let platformPrice = parseFloat(document.getElementById("platformPrice").value);
+    let pipeCount = parseFloat(document.getElementById("pipeCount").value);
+    let pipePrice = parseFloat(document.getElementById("pipePrice").value);
+
+    let area = length * width;
+    let perimeter = (length + width) * 2;
+
+    let materialCost = area * materialPrice;
+    let baguetteCost = perimeter * baguettePrice;
+
+    let clientCeilingPrice = area * clientPriceM2;
+    let extraWorkPrice = (platformCount * platformPrice) + (pipeCount * pipePrice);
+
+    let totalClientPrice = clientCeilingPrice + extraWorkPrice;
+    let totalCost = materialCost + baguetteCost;
+    let profit = totalClientPrice - totalCost;
+
+    document.getElementById("result").innerHTML =
+        "Площадь: " + area.toFixed(2) + " м²<br>" +
+        "Периметр: " + perimeter.toFixed(2) + " м<br><br>" +
+        "Себестоимость: " + totalCost.toLocaleString() + " тг<br>" +
+        "Цена клиенту: " + totalClientPrice.toLocaleString() + " тг<br><br>" +
+        "Твоя прибыль: " + profit.toLocaleString() + " тг";
+}
+</script>
+
+</body>
+</html>
